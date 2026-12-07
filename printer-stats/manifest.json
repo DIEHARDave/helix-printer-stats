@@ -1,0 +1,155 @@
+{
+  "id": "printer-stats",
+  "name": "Printer Statistics",
+  "version": "0.1.0",
+  "author": "DIEHARDave",
+  "description": "Print hours, filament used, success and cancel rates, most used colors, materials, records, milestones, when you print, per-month totals, slicer-estimate accuracy and cost, from Moonraker's print history.",
+  "helix_version": ">=1.1.0",
+  "permissions": [
+    "moonraker_write"
+  ],
+  "updates": {
+    "repo": "DIEHARDave/helix-printer-stats",
+    "path": "printer-stats"
+  },
+  "memory_mb": 4,
+  "icons": {
+    "printer-stats__icon": {
+      "src": "icons/printer-stats.png",
+      "fallback": "chart_line"
+    }
+  },
+  "widgets": [
+    {
+      "id": "printer-stats__tile",
+      "name": "Printer Statistics",
+      "component": "printer-stats__tile",
+      "icon": "printer-stats__icon",
+      "description": "Print hours, prints and success rate; tap for every statistic",
+      "colspan": 1,
+      "rowspan": 1,
+      "max_colspan": 2,
+      "max_rowspan": 2
+    }
+  ],
+  "settings": [
+    {
+      "key": "open_now",
+      "type": "action",
+      "label": "Open the statistics",
+      "callback": "printer-stats__open"
+    },
+    {
+      "key": "time_zone",
+      "type": "enum",
+      "label": "Time zone (for weekdays, hours and months)",
+      "options": [
+        "UTC",
+        "US Eastern",
+        "US Central",
+        "US Mountain",
+        "US Arizona",
+        "US Pacific",
+        "US Alaska",
+        "US Hawaii",
+        "Canada Atlantic",
+        "Canada Newfoundland",
+        "Mexico City",
+        "Brazil (Sao Paulo)",
+        "Argentina",
+        "UK / Ireland / Portugal",
+        "Central Europe",
+        "Eastern Europe",
+        "Turkey",
+        "Moscow",
+        "Gulf (Dubai)",
+        "India",
+        "China / Singapore",
+        "Japan / Korea",
+        "Australia Western",
+        "Australia Central",
+        "Australia Queensland",
+        "Australia Eastern",
+        "New Zealand",
+        "UTC-12",
+        "UTC-11",
+        "UTC-10",
+        "UTC-9",
+        "UTC-8",
+        "UTC-7",
+        "UTC-6",
+        "UTC-5",
+        "UTC-4",
+        "UTC-3",
+        "UTC-2",
+        "UTC-1",
+        "UTC+1",
+        "UTC+2",
+        "UTC+3",
+        "UTC+4",
+        "UTC+5",
+        "UTC+6",
+        "UTC+7",
+        "UTC+8",
+        "UTC+9",
+        "UTC+10",
+        "UTC+11",
+        "UTC+12",
+        "UTC+13",
+        "UTC+14"
+      ],
+      "default": "UTC"
+    },
+    {
+      "key": "currency",
+      "type": "string",
+      "label": "Currency symbol",
+      "default": "$"
+    },
+    {
+      "key": "price_kg",
+      "type": "int",
+      "label": "Filament price per kg (when Spoolman has none)",
+      "min": 0,
+      "max": 200,
+      "default": 20
+    },
+    {
+      "key": "watts",
+      "type": "int",
+      "label": "Printer's average power use in watts (0 = don't count power)",
+      "min": 0,
+      "max": 1500,
+      "default": 0
+    },
+    {
+      "key": "kwh_price",
+      "type": "float",
+      "label": "Electricity price per kWh",
+      "min": 0,
+      "max": 1,
+      "default": 0.15
+    },
+    {
+      "key": "use_spoolman",
+      "type": "bool",
+      "label": "Use Spoolman spool prices",
+      "default": true
+    },
+    {
+      "key": "refresh_now",
+      "type": "action",
+      "label": "Read the print history again",
+      "callback": "printer-stats__refresh"
+    }
+  ],
+  "menu_items": [
+    {
+      "id": "refresh",
+      "menu": "tile",
+      "label": "Read the print history again",
+      "icon": "refresh",
+      "handler": "refresh"
+    }
+  ]
+}
