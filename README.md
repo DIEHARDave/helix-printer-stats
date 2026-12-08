@@ -30,8 +30,10 @@ rows tall to add the filament length and weight. Tap it to open the page.
 
 ## Install
 
-The easiest way is **Printer Plugins** (DIEHARDave/helix-plugin-manager):
-open its Community tab and tap Install next to Printer Statistics.
+The easiest way is **Printer Plugins**
+([DIEHARDave/helix-plugin-manager](https://github.com/DIEHARDave/helix-plugin-manager)):
+open its Community tab and tap Install next to Printer Statistics. Don't
+have it yet? Its README shows how to install it.
 
 By hand: download `helix-printer-stats-vX.Y.Z.zip` from the
 [latest release](https://github.com/DIEHARDave/helix-printer-stats/releases/latest),
