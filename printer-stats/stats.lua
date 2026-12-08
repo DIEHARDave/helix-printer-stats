@@ -164,6 +164,10 @@ function M.new(opts)
         color_known_g = 0,
         material_g = {},
         files = {},
+        bad_files = {},
+        layers = 0,
+        layers_jobs = 0,
+        days = {},
         longest = nil,
         heaviest = nil,
         first_t = nil,
@@ -289,6 +293,19 @@ function M.add(st, job)
 
     -- Records
     st.files[name] = (st.files[name] or 0) + 1
+    if status ~= "completed" then st.bad_files[name] = (st.bad_files[name] or 0) + 1 end
+    -- Layers: from the slicer's object and layer heights, times the share
+    -- that printed (a job without a slicer weight counts whole only if it
+    -- completed)
+    local oh, lh = tonumber(md.object_height), tonumber(md.layer_height)
+    if oh and lh and oh > 0 and lh > 0 then
+        local flh = tonumber(md.first_layer_height) or lh
+        if flh <= 0 or flh > oh then flh = lh end
+        local n = 1 + math.max(0, (oh - flh) / lh)
+        local share = ratio or (status == "completed" and 1 or 0)
+        st.layers = st.layers + n * share
+        st.layers_jobs = st.layers_jobs + 1
+    end
     if status == "completed" then
         if not st.longest or print_s > st.longest.s then st.longest = {s = print_s, name = name} end
         if not st.heaviest or grams > st.heaviest.g then st.heaviest = {g = grams, name = name} end
@@ -307,6 +324,13 @@ function M.add(st, job)
         mo.n = mo.n + 1
         mo.s = mo.s + print_s
         st.months[key] = mo
+        -- Per local day, for the busiest day (a job counts on its start day)
+        local _, _, d = tz.localtime(st.zone, start)
+        local dkey = y * 10000 + m * 100 + d
+        local day = st.days[dkey] or {n = 0, s = 0}
+        day.n = day.n + 1
+        day.s = day.s + print_s
+        st.days[dkey] = day
     end
 
     -- Slicer estimate
@@ -483,6 +507,28 @@ function M.summary(st, totals, opts)
     else
         v.rec_since = "First print in the history: -"
     end
+    -- Fun records
+    local nem = top(st.bad_files, 1)
+    v.rec_nemesis = (nem[1] and nem[1].v >= 2)
+        and string.format("Nemesis: %s - stopped you %s times", nem[1].k, thousands(nem[1].v))
+        or "Nemesis: none yet - no file failed twice"
+    v.rec_layers = st.layers_jobs > 0
+        and ("Layers printed: " .. thousands(st.layers)
+             .. (st.layers_jobs < st.counted
+                 and string.format(" (from %s of %s prints)", thousands(st.layers_jobs), thousands(st.counted))
+                 or ""))
+        or "Layers printed: - (no layer heights in the files)"
+    local best_day, best_key = nil, nil
+    for k, d in pairs(st.days) do
+        -- Most prints started; a long print would push hours past 24
+        if not best_day or d.n > best_day.n or (d.n == best_day.n and (d.s > best_day.s
+            or (d.s == best_day.s and k > best_key))) then best_day, best_key = d, k end
+    end
+    v.rec_day = best_day
+        and string.format("Busiest day: %04d-%02d-%02d - %s %s started", best_key // 10000, best_key // 100 % 100,
+                          best_key % 100, thousands(best_day.n), best_day.n == 1 and "print" or "prints")
+        or "Busiest day: -"
+    v.rec_wait = "Heating and pauses: " .. M.duration(math.max(0, total_s - print_s))
     v.rec_avg = st.counted > 0
         and string.format("Average print: %s - %s", M.duration(st.print_s / st.counted), M.weight(st.grams / st.counted))
         or "Average print: -"

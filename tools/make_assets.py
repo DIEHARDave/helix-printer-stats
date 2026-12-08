@@ -260,7 +260,8 @@ def make_page():
     materials = "\n".join(mat_rows + [label("m_more", "font_xs", "text_muted")])
 
     records = "\n".join(label(s) for s in
-                        ["rec_longest", "rec_heaviest", "rec_most", "rec_streak", "rec_avg", "rec_since"])
+                        ["rec_longest", "rec_heaviest", "rec_most", "rec_nemesis", "rec_day",
+                         "rec_streak", "rec_layers", "rec_wait", "rec_avg", "rec_since"])
 
     milestones = "\n".join([
         label("ms_count", "font_body", "text"),

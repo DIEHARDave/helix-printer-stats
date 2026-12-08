@@ -233,7 +233,7 @@ local mini = {
     job(3, "klippy_shutdown", base + 2 * 86400, 900, {}, 500),
     job(4, "completed", base + 3 * 86400, 7200, {filament_total = 1000, filament_weight_total = 3,
         filament_weights = {1.5, 1.5}, filament_colors = {"#0000FF", "#00FF00"}, filament_type = "PLA;PLA",
-        estimated_time = 7000}, 1000, {2, 3}),
+        estimated_time = 7000, object_height = 10, layer_height = 0.2, first_layer_height = 0.2}, 1000, {2, 3}),
     job(5, "completed", base + 4 * 86400, 1800, {estimated_time = 2000}, 400),
     job(6, "in_progress", base + 5 * 86400, 10, {}, 0),
 }
@@ -246,6 +246,11 @@ check(s("m1_text"):match("^PLA"), "built-in: PLA is the top material")
 check(s("c1_idx") > 0, "built-in: a top color")
 check(s("cost_pow"):match("120 W"), "built-in: power at 120 W")
 check(s("rec_longest"):match(" %- part1$"), "built-in: longest print is a listed job '" .. s("rec_longest") .. "'")
+check(s("rec_nemesis") == "Nemesis: none yet - no file failed twice", "built-in: no nemesis")
+check(s("rec_layers") == "Layers printed: 50 (from 1 of 5 prints)",
+      "built-in: 50 layers '" .. s("rec_layers") .. "'")
+check(s("rec_day") == "Busiest day: 2026-11-05 - 1 print started", "built-in: busiest day '" .. s("rec_day") .. "'")
+check(s("rec_wait") == "Heating and pauses: 25 m", "built-in: heating and pauses '" .. s("rec_wait") .. "'")
 
 -- Moonraker's longest_print wins when a longer job was deleted from the history
 H = run("totals longest", mini, {total_jobs = 9, longest_print = 36000}, {time_zone = "US Pacific"})

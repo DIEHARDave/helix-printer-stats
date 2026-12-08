@@ -155,7 +155,11 @@
         <lv_label width="100%" bind_text="printer-stats__rec_longest" long_mode="wrap" style_text_font="#font_small" style_text_color="#text"/>
         <lv_label width="100%" bind_text="printer-stats__rec_heaviest" long_mode="wrap" style_text_font="#font_small" style_text_color="#text"/>
         <lv_label width="100%" bind_text="printer-stats__rec_most" long_mode="wrap" style_text_font="#font_small" style_text_color="#text"/>
+        <lv_label width="100%" bind_text="printer-stats__rec_nemesis" long_mode="wrap" style_text_font="#font_small" style_text_color="#text"/>
+        <lv_label width="100%" bind_text="printer-stats__rec_day" long_mode="wrap" style_text_font="#font_small" style_text_color="#text"/>
         <lv_label width="100%" bind_text="printer-stats__rec_streak" long_mode="wrap" style_text_font="#font_small" style_text_color="#text"/>
+        <lv_label width="100%" bind_text="printer-stats__rec_layers" long_mode="wrap" style_text_font="#font_small" style_text_color="#text"/>
+        <lv_label width="100%" bind_text="printer-stats__rec_wait" long_mode="wrap" style_text_font="#font_small" style_text_color="#text"/>
         <lv_label width="100%" bind_text="printer-stats__rec_avg" long_mode="wrap" style_text_font="#font_small" style_text_color="#text"/>
         <lv_label width="100%" bind_text="printer-stats__rec_since" long_mode="wrap" style_text_font="#font_small" style_text_color="#text"/>
       </ui_card>

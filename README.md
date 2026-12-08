@@ -13,7 +13,7 @@ your printer's print history into a statistics page and a home tile.
 | Results | Completed, canceled and failed prints, the failure reasons (errors, Klipper shutdowns, disconnects, interruptions), and how many stopped in the first 5 minutes |
 | Most used colors | The top five colors by weight, matched to the nearest named color |
 | Materials | PLA, PETG, TPU and so on, by weight |
-| Records | Longest and heaviest print, the file printed most, current and best success streak, average print, first print |
+| Records | Longest and heaviest print, the file printed most, your nemesis (the file stopped most often), the busiest day, current and best success streak, layers printed, time spent heating and paused, average print, first print |
 | Milestones | Badges for prints, hours, kilograms and kilometers, progress to the next one, and how far your filament would reach ("That's the Eiffel Tower 13 times over") |
 | When you print | Prints per weekday and per time of day, the busiest day and time, night-owl prints |
 | Per month | Prints in each of the last 12 months, and the busiest month |
@@ -83,6 +83,13 @@ Spoolman's spool list. It never writes, deletes or starts anything.
 - **Slicer estimates** compare completed prints' print time (pauses left out)
   with the slicer's `estimated_time`.
 - **Power** uses each job's whole time, heating and pauses included.
+- **Layers printed** come from the slicer's object height, layer height and
+  first layer height, times the share of the file that printed. Files
+  without them are left out, and the line says how many prints it counted.
+- **Nemesis** is the file canceled or failed most often (twice or more).
+- **Busiest day** is the day with the most prints started, in your time zone.
+- **Heating and pauses** is Moonraker's total job time minus its total print
+  time.
 
 The plugin reads the history when the screen connects, a few seconds after a
 print ends, and when you tap **Read again**. Reading 500 jobs takes a couple

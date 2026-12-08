@@ -45,6 +45,7 @@ str("m_more")
 str("c_note")
 -- Records and milestones
 for _, k in ipairs({"rec_longest", "rec_heaviest", "rec_most", "rec_streak", "rec_avg", "rec_since",
+                    "rec_nemesis", "rec_layers", "rec_day", "rec_wait",
                     "ms_count", "ms_recent", "ms_next", "ms_fun_len", "ms_fun_time"}) do str(k) end
 int("ms_next_bar")
 -- When and per month
