@@ -245,6 +245,15 @@ check(s("rec_streak") == "Success streak: 2 now - best 2", "built-in: streak")
 check(s("m1_text"):match("^PLA"), "built-in: PLA is the top material")
 check(s("c1_idx") > 0, "built-in: a top color")
 check(s("cost_pow"):match("120 W"), "built-in: power at 120 W")
+check(s("rec_longest"):match(" %- part1$"), "built-in: longest print is a listed job '" .. s("rec_longest") .. "'")
+
+-- Moonraker's longest_print wins when a longer job was deleted from the history
+H = run("totals longest", mini, {total_jobs = 9, longest_print = 36000}, {time_zone = "US Pacific"})
+local longest = H.subjects.rec_longest.v
+check(longest == "Longest print: " .. require("stats").duration(36000), "totals: longest_print used '" .. longest .. "'")
+-- ...and loses when a listed job is longer
+H = run("totals shorter", mini, {total_jobs = 6, longest_print = 60}, {time_zone = "US Pacific"})
+check(H.subjects.rec_longest.v:match(" %- part1$"), "totals: a listed job beats a shorter longest_print")
 
 -- Real histories
 if hist_dir then

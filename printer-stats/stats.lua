@@ -460,8 +460,16 @@ function M.summary(st, totals, opts)
     v.m_more = nmats > 5 and string.format("and %d more", nmats - 5) or ""
 
     -- Records
-    v.rec_longest = st.longest and ("Longest print: " .. M.duration(st.longest.s) .. " - " .. st.longest.name)
-        or "Longest print: -"
+    -- Moonraker's longest_print survives deleted jobs but has no file name
+    -- (and counts every job, not only completed ones): use it when it beats
+    -- the jobs still listed.
+    local tot_longest = tonumber(totals.longest_print) or 0
+    if tot_longest > 0 and (not st.longest or tot_longest > st.longest.s) then
+        v.rec_longest = "Longest print: " .. M.duration(tot_longest)
+    else
+        v.rec_longest = st.longest and ("Longest print: " .. M.duration(st.longest.s) .. " - " .. st.longest.name)
+            or "Longest print: -"
+    end
     v.rec_heaviest = st.heaviest and ("Heaviest print: " .. M.weight(st.heaviest.g) .. " - " .. st.heaviest.name)
         or "Heaviest print: -"
     local files = top(st.files, 1)
