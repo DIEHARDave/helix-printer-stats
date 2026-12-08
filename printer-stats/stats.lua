@@ -425,7 +425,8 @@ function M.summary(st, totals, opts)
     v.ov_weight = M.weight(grams)
     v.ov_prints = thousands(jobs)
     v.ov_success = finished > 0 and (pct(st.completed, finished) .. "%") or "-"
-    v.tile_big = M.duration(print_s)
+    -- Whole hours: "40 h 33 m" wraps on a 1x1 tile
+    v.tile_big = print_s >= 3600 and (thousands(math.floor(print_s / 3600)) .. " h") or M.duration(print_s)
     v.tile_line = string.format("%s prints - %s ok", thousands(jobs), v.ov_success)
     v.tile_line2 = M.length(mm) .. " - " .. M.weight(grams)
 

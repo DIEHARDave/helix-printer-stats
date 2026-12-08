@@ -15,9 +15,18 @@
       <icon name="printer-stats__tile_icon" src="printer-stats__icon" size="sm" variant="secondary"/>
       <text_small name="printer-stats__tile_name" text="Statistics" flex_grow="1"/>
     </lv_obj>
-    <lv_label name="printer-stats__tile_big"
-              width="100%" bind_text="printer-stats__tile_big" long_mode="dots"
-              style_text_font="#font_heading" style_text_color="#text"/>
+    <!-- The 1x1 tile has no header, so its icon sits left of the hours -->
+    <lv_obj name="printer-stats__tile_big_row"
+            width="100%" height="content" flex_flow="row" style_pad_all="0" style_pad_gap="#space_xxs"
+            style_flex_cross_place="center" scrollable="false" clickable="false" style_bg_opa="0"
+            style_border_width="0">
+      <icon name="printer-stats__tile_icon_compact" src="printer-stats__icon" size="sm" variant="secondary">
+        <bind_flag_if_eq subject="printer-stats__compact" flag="hidden" ref_value="0"/>
+      </icon>
+      <lv_label name="printer-stats__tile_big"
+                flex_grow="1" bind_text="printer-stats__tile_big" long_mode="dots"
+                style_text_font="#font_heading" style_text_color="#text"/>
+    </lv_obj>
     <lv_label name="printer-stats__tile_line"
               width="100%" height="#text_small_line_h" bind_text="printer-stats__tile_line" long_mode="dots"
               style_text_font="#font_xs" style_text_color="#text_muted"/>
