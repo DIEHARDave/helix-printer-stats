@@ -1,7 +1,7 @@
 {
   "id": "printer-stats",
   "name": "Printer Statistics",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "author": "DIEHARDave",
   "description": "Print hours, filament used, success and cancel rates, most used colors, materials, records, milestones, when you print, per-month totals, slicer-estimate accuracy and cost, from Moonraker's print history.",
   "helix_version": ">=1.1.0",
