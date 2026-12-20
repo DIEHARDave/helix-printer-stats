@@ -1,5 +1,7 @@
 # Printer Statistics for HelixScreen
 
+> **Parts:** the printers, boards, readers and other gear that go with this project are listed at [projects.die-hard.net/gear](https://projects.die-hard.net/gear) (Amazon affiliate links).
+
 A [HelixScreen](https://github.com/prestonbrown/helixscreen) plugin that turns
 your printer's print history into a statistics page and a home tile.
 
@@ -30,9 +32,9 @@ rows tall to add the filament length and weight. Tap it to open the page.
 
 ## Install
 
-The easiest way is **Printer Plugins**
+The easiest way is **Helix Plugins Manager**
 ([DIEHARDave/helix-plugin-manager](https://github.com/DIEHARDave/helix-plugin-manager)):
-open its Community tab and tap Install next to Printer Statistics. Don't
+open its Get Plugins tab and tap Install next to Printer Statistics. Don't
 have it yet? Its README shows how to install it.
 
 By hand: download `helix-printer-stats-vX.Y.Z.zip` from the
